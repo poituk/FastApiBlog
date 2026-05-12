@@ -1,18 +1,138 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
+
 <head>
+    <meta charset="UTF-8">
     <title>Мой блог</title>
+    <style>
+        :root {
+            --bg: #f4faf9;
+            --card-bg: #ffffff;
+            --primary: #309a8e;
+            --primary-hover: #26776d;
+            --text: #2c3e50;
+            --text-light: #546e7a;
+            --border: #cfe5e2;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .post-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .post-text {
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .post-author {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Создать пост</h1>
-    <input id="title" placeholder="Заголовок">
-    <textarea id="content" placeholder="Текст"></textarea>
-    <button onclick="createPost()">Создать</button>
-
-    <h2>Все посты</h2>
-    <div id="posts"></div>
-
+    <div class="container">
+        <header>
+            <h1>📝 Мой блог</h1>
+            <a href="create.html" class="btn btn-primary">+ Новый пост</a>
+        </header>
+        <div id="posts" class="posts-list">
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 

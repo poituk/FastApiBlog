@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Новый пост</title>
+    <style>
+        :root {
+            --bg: #f4faf9;
+            --card-bg: #ffffff;
+            --primary: #309a8e;
+            --primary-hover: #26776d;
+            --text: #2c3e50;
+            --border: #cfe5e2;
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            padding: 2rem 1rem;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 500;
+            border: none;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад к постам</a>
+        <div class="card">
+            <h1>Создать новый пост</h1>
+            <label for="author">Автор</label>
+            <input id="author" placeholder="Ваше имя">
+            <label for="title">Заголовок</label>
+            <input id="title" placeholder="Введите заголовок">
+            <label for="text">Содержание</label>
+            <textarea id="text" rows="5" placeholder="Что у вас нового?"></textarea>
+            <button class="btn" onclick="createPost()">Опубликовать</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

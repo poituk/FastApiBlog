@@ -7,12 +7,17 @@ from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
 
+
 class Post(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     author: str = Field(index=True)
     title: str = Field(default=True, index=True)
     text: str | None = Field()
 
+class PostUpdate(SQLModel):
+    author: str = Field()
+    title: str = Field(default=True)
+    text: str = Field()
 
 sqlite_file_name = "database.db"
 sqlite_url = f"sqlite:///{sqlite_file_name}"
@@ -57,17 +62,33 @@ def get_post_by_id(post_id: int, session: SessionDep):
 
     return post
 
+
+@app.put("/update_post/{post_id}")
+def update_post(post_id: int, new_post: PostUpdate, session: SessionDep):
+    post = session.get(Post, post_id)
+
+    if not post:
+        raise HTTPException(status_code=404, detail="Not found")
+
+    post.title = new_post.title
+    post.text = new_post.text
+    session.commit()
+    session.refresh(post)
+    return {"ok": True}
+
+
 @app.delete("/delete_post/{post_id}")
 def delete_post_by_id(post_id: int, session: SessionDep):
     post = session.get(Post, post_id)
 
     if not post:
         raise HTTPException(status_code=404, detail="Not found")
-    
+
     session.delete(post)
     session.commit()
 
     return {"ok": True}
+
 
 @app.on_event("startup")
 def on_startup():
@@ -77,6 +98,7 @@ def on_startup():
 @app.get("/")
 def index():
     from fastapi.responses import FileResponse
+
     return FileResponse("static/index.html")
 
 
